@@ -17,7 +17,8 @@
         "prisma-generate": "prisma generate",
         "prisma-migrate": "prisma migrate dev",
         "prisma-deploy": "PRISMA_MIGRATE_DIR=. node --env-file-if-exists=.env scripts/migrate-database.mjs",
-        "prisma": "pnpm prisma-generate && pnpm prisma-deploy"
+        "prisma": "pnpm prisma-generate && pnpm prisma-deploy",
+        "build:widgets": "node scripts/build-dice-widget.mjs"
     },
     "dependencies": {
         "@fontsource-variable/kode-mono": "^5.1.0",
@@ -33,7 +34,7 @@
         "cheerio": "^1.0.0-rc.10",
         "expr-eval": "^2.0.2",
         "fast-csv": "^4.3.6",
-        "grammy": "^1.46.0",
+        "grammy": "^1.48.0",
         "i18next": "^22.5.0",
         "i18next-fs-backend": "^2.6.7",
         "ioredis": "^5.3.2",
@@ -60,6 +61,7 @@
         "@types/request-ip": "^0.0.37",
         "@types/signale": "^1.4.4",
         "@types/telegram-web-app": "^7.10.0",
+        "esbuild": "0.27.2",
         "eslint": "^9",
         "eslint-config-next": "16.3.0",
         "postcss": "^8",

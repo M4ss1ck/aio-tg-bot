@@ -22,6 +22,7 @@ import loggerMiddleware from './middleware/commandLogger'
 import messageCache from './middleware/messageCache'
 import ban from './commands/ban'
 import qr from './commands/qr'
+import dice from './commands/dice'
 import quote from './commands/quote'
 import i18n from './middleware/i18n'
 import afk from './commands/afk'
@@ -94,6 +95,7 @@ function createMainBot(): Bot<MyContext> {
         .use(replacer)
         .use(polls)
         .use(qr)
+        .use(dice)
         .use(quote)
         .use(ai)
         .use(stickers)
