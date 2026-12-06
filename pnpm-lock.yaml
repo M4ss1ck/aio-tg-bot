@@ -20,13 +20,13 @@ importers:
         version: 5.3.0
       '@grammyjs/auto-retry':
         specifier: ^2.0.2
-        version: 2.0.2(grammy@1.46.0)
+        version: 2.0.2(grammy@1.48.0)
       '@grammyjs/hydrate':
         specifier: ^1.4.1
-        version: 1.6.0(grammy@1.46.0)
+        version: 1.6.0(grammy@1.48.0)
       '@grammyjs/parse-mode':
         specifier: ^1.9.0
-        version: 1.11.1(grammy@1.46.0)
+        version: 1.11.1(grammy@1.48.0)
       '@grammyjs/storage-redis':
         specifier: ^2.4.0
         version: 2.5.1
@@ -52,8 +52,8 @@ importers:
         specifier: ^4.3.6
         version: 4.3.6
       grammy:
-        specifier: ^1.46.0
-        version: 1.46.0
+        specifier: ^1.48.0
+        version: 1.48.0
       i18next:
         specifier: ^22.5.0
         version: 22.5.1
@@ -127,6 +127,9 @@ importers:
       '@types/telegram-web-app':
         specifier: ^7.10.0
         version: 7.10.1
+      esbuild:
+        specifier: 0.27.2
+        version: 0.27.2
       eslint:
         specifier: ^9
         version: 9.39.5(jiti@2.7.0)
@@ -491,8 +494,8 @@ packages:
   '@grammyjs/storage-redis@2.5.1':
     resolution: {integrity: sha512-Rz7bnrtDz8NOjgSRR4n/rBciHKSvmkrgIUc+8Yb96tSsecBlA91MGOmcgmQXKxb7gTmwliF37VgmMT85bsCZtA==}
 
-  '@grammyjs/types@5.0.0':
-    resolution: {integrity: sha512-iq1Qrq1iPKkB8yAa0qSuIURMZOCuqTY5pWy5gHpCeL1oQ+GPadGhw/cDTVE8waJwuCzacUzuIjRv1sESvk7u7A==}
+  '@grammyjs/types@5.2.0':
+    resolution: {integrity: sha512-URnzUV3rBEkEtsHz/+/na8uDJS45eD0vXGM73Ucps2nKpdVfhT4+EyYV8lDftazVRoWN2mT2hjMzMEbSPURBhA==}
 
   '@hono/node-server@1.19.9':
     resolution: {integrity: sha512-vHL6w3ecZsky+8P5MD+eFfaGTyCeOHUIFYMGpQGbrBTSmNNoxv0if69rEZ5giu36weC5saFuznL411gRX7bJDw==}
@@ -2263,8 +2266,8 @@ packages:
   grammex@3.1.12:
     resolution: {integrity: sha512-6ufJOsSA7LcQehIJNCO7HIBykfM7DXQual0Ny780/DEcJIpBlHRvcqEBWGPYd7hrXL2GJ3oJI1MIhaXjWmLQOQ==}
 
-  grammy@1.46.0:
-    resolution: {integrity: sha512-/8Qw+iisrUdOMk+p2mjEHouMm/BBdBEN1DHh16wiTpRUZkxDG3PxexdjCvR+wvK3LWPdrEvnQbdrwpU954sPhg==}
+  grammy@1.48.0:
+    resolution: {integrity: sha512-/QMphprJxroslpNCFR3SFQwOobjf6uCAmz+OzK94FAVvhQxG/NmKqnkLVhnKkcZ6hruwAFKka6+34Zzg5CjAiQ==}
     engines: {node: ^12.20.0 || >=14.13.1}
 
   graphmatch@1.1.0:
@@ -4061,25 +4064,25 @@ snapshots:
 
   '@fontsource/federant@5.3.0': {}
 
-  '@grammyjs/auto-retry@2.0.2(grammy@1.46.0)':
+  '@grammyjs/auto-retry@2.0.2(grammy@1.48.0)':
     dependencies:
       debug: 4.4.3
-      grammy: 1.46.0
+      grammy: 1.48.0
     transitivePeerDependencies:
       - supports-color
 
-  '@grammyjs/hydrate@1.6.0(grammy@1.46.0)':
+  '@grammyjs/hydrate@1.6.0(grammy@1.48.0)':
     dependencies:
       abort-controller: 3.0.0
-      grammy: 1.46.0
+      grammy: 1.48.0
 
-  '@grammyjs/parse-mode@1.11.1(grammy@1.46.0)':
+  '@grammyjs/parse-mode@1.11.1(grammy@1.48.0)':
     dependencies:
-      grammy: 1.46.0
+      grammy: 1.48.0
 
   '@grammyjs/storage-redis@2.5.1': {}
 
-  '@grammyjs/types@5.0.0': {}
+  '@grammyjs/types@5.2.0': {}
 
   '@hono/node-server@1.19.9(hono@4.11.4)':
     dependencies:
@@ -6052,9 +6055,9 @@ snapshots:
 
   grammex@3.1.12: {}
 
-  grammy@1.46.0:
+  grammy@1.48.0:
     dependencies:
-      '@grammyjs/types': 5.0.0
+      '@grammyjs/types': 5.2.0
       abort-controller: 3.0.0
       debug: 4.4.3
       node-fetch: 2.7.0
