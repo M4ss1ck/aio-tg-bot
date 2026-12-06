@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { Bot, type MiddlewareFn } from 'grammy'
 import dice, { DICE_START_PAYLOAD } from './dice'
+import { logger } from '../../utils/logger'
 import start from '../middleware/start'
 import { DICE_WIDGET_HTML } from '../dice/widget.generated'
 import enMessages from '../../locales/en.json'
@@ -25,6 +26,8 @@ const fakeT: MiddlewareFn<MyContext> = async (ctx, next) => {
     await next()
 }
 
+const WIDGET_NOT_ALLOWED = 'Bad Request: INPUT_MEDIA_WIDGET_NOT_ALLOWED'
+
 function setup(options: { widgetError?: boolean } = {}) {
     const calls: Call[] = []
     const bot = new Bot<MyContext>('123456:dice-test-token', {
@@ -33,7 +36,7 @@ function setup(options: { widgetError?: boolean } = {}) {
     bot.api.config.use(async (_prev, method, payload) => {
         calls.push({ method, payload })
         if (method === 'sendWidget' && options.widgetError) {
-            return { ok: false, error_code: 400, description: 'Bad Request: INPUT_MEDIA_WIDGET_TOO_LARGE' } as never
+            return { ok: false, error_code: 400, description: WIDGET_NOT_ALLOWED } as never
         }
         const body = payload as { chat_id: number }
         return { ok: true, result: { message_id: 1, date: 1, chat: { id: body.chat_id, type: 'private' } } } as never
@@ -54,7 +57,7 @@ function command(text: string, chat: { id: number; type: 'private' | 'group' | '
             date: 1,
             text,
             entities: [{ type: 'bot_command' as const, offset: 0, length: command.length }],
-            from: { id: 42, is_bot: false, first_name: 'Ada' },
+            from: { id: 42, is_bot: false, first_name: 'Ada', language_code: 'es' },
             chat: chat.type === 'private' ? { id: chat.id, type: 'private' as const, first_name: 'Ada' } : { id: chat.id, type: chat.type, title: 'Table' },
         },
     } as never
@@ -94,13 +97,36 @@ test('/dice@botname in a group is handled too', async () => {
     assert.deepEqual(calls.map((c) => c.method), ['sendDice'])
 })
 
-test('a rejected widget falls back to the native die', async () => {
+test('a rejected widget sends nothing else and logs one line with the context to diagnose it', async (t) => {
+    const errors: string[] = []
+    t.mock.method(logger, 'error', (message: unknown) => { errors.push(String(message)) })
+    const info = t.mock.method(logger, 'info', () => {})
     const { bot, calls } = setup({ widgetError: true })
     await bot.handleUpdate(command('/dice', PRIVATE))
 
-    assert.deepEqual(calls.map((c) => c.method), ['sendWidget', 'sendDice'])
-    assert.equal(calls[1].payload.chat_id, PRIVATE.id)
-    assert.equal(calls[1].payload.reply_markup, undefined, 'no deep link back to the chat the user is already in')
+    assert.deepEqual(calls.map((c) => c.method), ['sendWidget'], 'no native-dice fallback: the widget is the feature')
+    assert.equal(info.mock.callCount(), 0)
+    assert.equal(errors.length, 1)
+    const [line] = errors
+    for (const expected of [
+        '[dice] sendWidget failed',
+        `400 ${WIDGET_NOT_ALLOWED}`,
+        `bot=@${BOT_USERNAME}(999)`,
+        `chat=${PRIVATE.id}(private)`,
+        'user=42(lang=es,premium=false)',
+        'api=https://api.telegram.org',
+    ]) assert.ok(line.includes(expected), `log line lacks "${expected}": ${line}`)
+    assert.match(line, /html=\d+B zlib9=\d+B/)
+    assert.ok(!line.includes('dice-test-token'), 'never log the bot token')
+    assert.ok(!line.includes('<style>'), 'never log the widget HTML')
+})
+
+test('a sent widget is logged once at info level', async (t) => {
+    const info = t.mock.method(logger, 'info', () => {})
+    const { bot } = setup()
+    await bot.handleUpdate(command('/dice', PRIVATE))
+    assert.equal(info.mock.callCount(), 1)
+    assert.match(String(info.mock.calls[0].arguments[0]), /^\[dice\] widget sent: bot=@dicebot chat=42 message=1$/)
 })
 
 test('/start dice (the group deep link) opens the widget instead of the greeting', async () => {
